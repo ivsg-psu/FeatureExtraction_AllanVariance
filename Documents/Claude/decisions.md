@@ -22,3 +22,8 @@ This repo is the home of the coordinating agent for the seven AVAR repos. The ag
 Why: the seven agents made no progress while nobody coordinated them.
 Also in force, from earlier: AllanVarianceClassLibrary is the home of the shared `fcn_AVAR_` functions (Kit Q322 A, 2026-12-24); no release with a known issue; long simulations are not repeated without Sean's yes.
 Affects: CLAUDE.md, W001 to W005.
+
+## D003 · 2026-12-30 15:00 ET · Sean Brennan (in this chat)
+"we should proceed with an ordering of fixes that maximizes clarity and quality, and does not necessarily prioritize rapid bug fixing."
+Why: the AVAR libraries are not in use at the moment, so nothing is urgent.
+Affects: Q002 (its options were built on speed; withdrawn, replaced by Q004), W006, the overview, section 5.

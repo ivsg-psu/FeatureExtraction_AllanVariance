@@ -74,22 +74,27 @@ From the folders in each `Utilities/` [F]. They are on this computer only; `main
 | DebugTools_2026_12_24 | All seven | None known; whether a newer one exists was not checked |
 
 ## 5. Proposed order of work
-A proposal only: nothing has been decided or sent.
+A proposal only: no order has been decided or sent. Rewritten on 2026-12-30, after Sean said that clarity and quality come before fast bug fixes; the first version put FAVAR's release first, for speed.
 
-1. **FAVAR first:** watch its 4 demos, merge, then release FAVAR_2026_12_25b. It is the one public release known to give wrong numbers.
-2. **The five other merges, in one sitting.** They do not depend on each other. Until then, their `main` keeps the old copies.
-3. **The library:** receipts for the three settled requests; then an error for unknown type names, together with the missing type 'non negative integer'. Without that type, the error would stop the two functions in FIRandIIRfilters. This needs a new library release.
-4. **FIRandIIRfilters** takes MAFilter's corrected `mseMA` and lag check, after a small test that shows the fault.
-5. **One home for the two noise generators.** A move to the library's `synthesize` functions changes names and outputs, so that is Sean's decision. The numbers must stay the same for the same random seed; that is not tested.
-6. **The repos' own questions** (section 1), a few at a time.
+**The idea:** start with the library, since the six other repos stand on it, and change each of them once instead of twice.
 
-**The weakest point of this order** is step 1. No release goes out with a known issue, and FAVAR would be released on a library with a small open fault (section 2, item 1). FAVAR's own functions use only type names the library knows [F, by a search], so the fault does not reach them; if Sean counts it as a known issue all the same, step 3 comes first.
+1. **Sean watches the library's four demos first.** All 24 demos were made from the same template, so comments on these four can be applied to the other 20 before Sean watches them.
+2. **Settle where the shared functions live** (section 3), before any other code changes: the two noise generators, and `mseMA` with the two `RDelta` functions. 49 files in six repos call the noise generators [F, by a search], so this is the largest change and should be made once.
+3. **The library takes all of it in one release:** the shared functions; an error for unknown type names, with the missing type 'non negative integer'; Sean's comments on the demos; the receipts for the three settled requests.
+4. **Trial in MAFilter, before that release.** It runs on a scratch copy of the new library. MAFilter has the best check: tests with numbers, and a comparison of 20 figures that was used twice before [R]. What the trial finds goes into the same library release.
+5. **Then the other repos, one at a time:** FAVAR (with its second release), FIRandIIRfilters, AnalysisOfPID, AnalysisOfILC, BPlusTreeImplementation. Each takes the new library, gets its demo changes and its own open questions answered, and is merged once.
+
+**What this costs:** FAVAR's first release stays public with its errors until step 5. Its README names two of the three as known limits [A].
+
+**The weakest point of this order** is step 3: one library change reaches six repos, so a mistake in it does too. The trial in step 4 is there to show it. If the figures or test numbers in MAFilter change with the same random seed, the move is wrong and stops there.
 
 **Sean's part, as one list:**
-1. Run `script_demo_FAVAR` once and watch its 4 demos (about 15 min); merge; release.
-2. Merge the five other branches. Their demos can be watched before or after: 16 demos, about 45 min by the agents' estimates, and 4 more in the library, 10 min.
-3. Decide on step 5.
-4. Answer the open questions: FIRandIIRfilters Q012, Q013; AnalysisOfPID Q005 to Q008; AnalysisOfILC Q009; BPlusTreeImplementation Q003, Q004.
+1. Watch the library's 4 demos (about 10 min) and comment on their style.
+2. Decide on step 2.
+3. Look at the library's changes, merge and release.
+4. For each of the six repos in turn: its demos, its open questions, one merge; for FAVAR also the release.
+
+The open questions are FIRandIIRfilters Q012, Q013; AnalysisOfPID Q005 to Q008; AnalysisOfILC Q009; BPlusTreeImplementation Q003, Q004.
 
 ## 6. Corrections by the repos' agents
 Each agent was sent its row as numbered statements, and checked them after a `git fetch`.
