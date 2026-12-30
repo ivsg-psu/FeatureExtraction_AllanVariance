@@ -10,7 +10,7 @@
 
 ## 1. One row per repo
 
-All seven have a `claude/` branch checked out, not `main` [F]. All seven follow IVSG template v1.10 on that branch, the current one on 2026-12-27 [F: header of each main demo script]. Nothing was merged or released since the morning of 2026-12-25 [A, all seven].
+All seven have a `claude/` branch checked out, not `main` [F]. All seven follow IVSG template v1.10 on that branch [F: header of each main demo script]. **They are one release behind:** the current template is v1.11, of 2026-12-28 (reported by the Kit's session on 2026-12-30, not checked here). Nothing was merged or released since the morning of 2026-12-25 [A, all seven].
 
 | Repo | What it is for | Latest release | Not merged | Open bugs | Waits for Sean |
 |---|---|---|---|---|---|
@@ -78,11 +78,13 @@ A proposal only: no order has been decided or sent. Rewritten on 2026-12-30, aft
 
 **The idea:** start with the library, since the six other repos stand on it, and change each of them once instead of twice.
 
+**Before step 1: the template.** No release goes out on an older template, and v1.11 changes how demos look: solid lines only, axis labels such as "Time [s]", and replaced functions in `Functions/DEPRECATED/`. So the library's four demos move to v1.11 before Sean watches them, and each other repo's demos do so at its turn in step 5. Otherwise Sean would watch them twice. A release on v1.10 would be an exception that only Sean can give.
+
 1. **Sean watches the library's four demos first.** All 24 demos were made from the same template, so comments on these four can be applied to the other 20 before Sean watches them.
 2. **Settle where the shared functions live** (section 3), before any other code changes: the two noise generators, and `mseMA` with the two `RDelta` functions. 49 files in six repos call the noise generators [F, by a search], so this is the largest change and should be made once.
 3. **The library takes all of it in one release:** the shared functions; an error for unknown type names, with the missing type 'non negative integer'; Sean's comments on the demos; the receipts for the three settled requests.
 4. **Trial in MAFilter, before that release.** It runs on a scratch copy of the new library. MAFilter has the best check: tests with numbers, and a comparison of 20 figures that was used twice before [R]. What the trial finds goes into the same library release.
-5. **Then the other repos, one at a time:** FAVAR (with its second release), FIRandIIRfilters, AnalysisOfPID, AnalysisOfILC, BPlusTreeImplementation. Each takes the new library, gets its demo changes and its own open questions answered, and is merged once.
+5. **Then the other repos, one at a time:** FAVAR (with its second release), FIRandIIRfilters, AnalysisOfPID, AnalysisOfILC, BPlusTreeImplementation. Each takes the new library, moves to template v1.11, gets its demo changes and its own open questions answered, and is merged once.
 
 **What this costs:** FAVAR's first release stays public with its errors until step 5. Its README names two of the three as known limits [A].
 

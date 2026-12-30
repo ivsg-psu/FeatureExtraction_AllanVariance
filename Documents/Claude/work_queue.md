@@ -76,7 +76,7 @@ Next IDs: Q005 · S001 · W007 · D004 · T001 · B001 · L001 · R001
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - **Q001** Are there files in `0_AllanVarianceRoot` that Claude must never open? The Kit wrote "none" without asking. (A) None. (B) Yes: Sean names them.
-- **Q004** (replaces Q002) Should the seven AVAR repos go on in the library-first order of the overview, section 5? Demo style on the library's four demos, the homes of the shared functions, one library release tried out in MAFilter first, then each other repo once. (A) Yes. (B) Yes, with changes: Sean names them. (C) No, another order.
+- **Q004** (replaces Q002) Should the seven AVAR repos go on in the library-first order of the overview, section 5? Demo style on the library's four demos, the homes of the shared functions, one library release tried out in MAFilter first, then each other repo once. (A) Yes. (B) Yes, with changes: Sean names them. (C) No, another order. Fact added 2026-12-30, after the question went out: the current template is v1.11 and the seven are on v1.10, so the library's four demos move to v1.11 before Sean watches them.
 - **Q003** Where should the two noise generators live, `fcn_AVAR_generateWhiteNoise` and `fcn_AVAR_generateRandomWalk`, of which six repos hold copies? (A) The library's `fcn_AVAR_synthesizeWhiteNoise` and `fcn_AVAR_synthesizeRandomWalk` replace them, after a test that the same random seed gives the same numbers; the calls in six repos change. (B) The two functions move into the library under their old names, beside the `synthesize` ones; no call changes. (C) The copies stay where they are.
 
 ### Tests to run
