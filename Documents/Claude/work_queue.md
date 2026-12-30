@@ -1,5 +1,5 @@
 # Work queue: 0_AllanVarianceRoot   (updated 2026-12-29)
-Next IDs: Q002 · S001 · W006 · D003 · T001 · B001 · L001 · R001
+Next IDs: Q004 · S001 · W007 · D003 · T001 · B001 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,43 +15,44 @@ Next IDs: Q002 · S001 · W006 · D003 · T001 · B001 · L001 · R001
 - **The overview**: `Documents/AllanVariance_Overview.md`.
 
 ## Priorities
-*As of: 2026-12-29 22:21*
+*As of: 2026-12-29 22:26*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md. This order is Claude's proposal.*
 
-### #1 The overview of the seven repos is right, and Sean has seen it
-*The seven repos were set up on 2026-12-24 and worked through the next night. Since then they wait. No decision is made for them before Sean has seen the overview.*
-- **Status:** Now
+### #1 The order of work for the seven repos is decided and sent
+*The overview is written, and each repo's agent has checked its row: 8 of 50 statements needed a correction. No decision is made before Sean has seen it.*
+- **Status:** Waiting
 - **Goal:** G1
-- **What:** One page with the state of each repo, the shared functions, the releases in use and a proposed order of work; then each repo's agent corrects its own row.
-- **Why:** Reading files alone can be wrong; the number of corrections shows how far it can be trusted.
-- **How:** Skill `coordinating-agent`, section 5.
-- **Then:** Sean reads it; then the first decisions go out as requests.
-- **Next by:** Claude
-- **Next:** Write the page.
-- **Sean's part:** Light: read one page, answer up to three questions
-- **Duration:** Sean 10 min
+- **What:** Sean reads the overview; then the order of work goes to the repos as requests, each with its decision number.
+- **Why:** Six merges, one release, 24 draft demos and nine questions have waited since 2026-12-25, and one public release gives wrong numbers.
+- **How:** Overview, section 5: the proposed order, its weakest point, and Sean's part.
+- **Then:** Claude logs the decisions and writes the requests (skill `coordinating-agent`, section 3).
+- **Next by:** Sean
+- **Next:** Read the overview; answer Q002 and Q003.
+- **Sean's part:** Light: one page, two answers
+- **Duration:** Sean 10 min, Claude 5 min
 - **Can start:** now
-- **As of:** 2026-12-29 22:21
+- **Waits on:** Sean's answer to Q002
+- **As of:** 2026-12-29 22:26
 - **W-items:**
-  - W001 (Claude, now): the overview page is written
-  - W002 (Claude, waiting): each row is corrected by its repo's agent, and the corrections are counted; Resumes when: the receipts are in this repo's mailbox
+  - W006 (Claude, waiting): the order of work is logged and sent to the repos; Resumes when: Q002 is answered
 
 ### #2 The README leads a reader to the seven AVAR repos
-*README.md is a copy of the FeatureExtraction root repo's README, put here by Sean as the model for layout and style.*
-- **Status:** Now
+*The draft is on the `claude/` branch: the layout of the FeatureExtraction root repo's README, with the AVAR topic. The section headings are new, since the old ones name other topics.*
+- **Status:** Waiting
 - **Goal:** G2
-- **What:** Same layout and headings, with the AVAR topic and links to the seven repos in place of the feature extraction content.
-- **Why:** The page is public and now describes another repo.
-- **How:** Text only from the seven public READMEs.
-- **Then:** Sean reviews it with the merge.
-- **Next by:** Claude
-- **Next:** Write the draft on the `claude/` branch.
+- **What:** Sean reads the draft; the old pictures are kept or removed.
+- **Why:** The page is public, and on `main` it describes another repo.
+- **How:** What was left out is listed in Item notes, W003.
+- **Then:** One merge of the whole branch, when Sean wants it.
+- **Next by:** Sean
+- **Next:** Read `README.md` on the branch.
 - **Sean's part:** Light: read the page
-- **Duration:** Sean 10 min
+- **Duration:** Sean 5 min
 - **Can start:** now
-- **As of:** 2026-12-29 22:21
+- **Waits on:** Sean's look
+- **As of:** 2026-12-29 22:26
 - **W-items:**
-  - W003 (Claude, now): the README draft
+  - W003 (Sean, light): the README draft reads right, and its picture and links open (Claude did not open them)
   - W004 (Sean, light): the 11 pictures of laps in `Images/`, which no file here uses: keep or remove
 
 ### #3 It is known whether this agent is worth having
@@ -66,7 +67,7 @@ Next IDs: Q002 · S001 · W006 · D003 · T001 · B001 · L001 · R001
 - **Duration:** Claude 5 min, Sean 5 min
 - **Can start:** 2027-01-12
 - **Waits on:** two weeks of use, until 2027-01-12
-- **As of:** 2026-12-29 22:21
+- **As of:** 2026-12-29 22:26
 - **W-items:**
   - W005 (Claude, waiting): the counts are reported to Sean; Resumes when: 2027-01-12
 
@@ -75,6 +76,8 @@ Next IDs: Q002 · S001 · W006 · D003 · T001 · B001 · L001 · R001
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - **Q001** Are there files in `0_AllanVarianceRoot` that Claude must never open? The Kit wrote "none" without asking. (A) None. (B) Yes: Sean names them.
+- **Q002** In which order should the seven AVAR repos go on? (A) FAVAR first (demos, merge, release FAVAR_2026_12_25b), since its public release gives wrong numbers; then the five other merges; then the library's checker fix. (B) The library's checker fix and its release first, then FAVAR: no known fault anywhere below a release, but the wrong numbers stay public longer. (C) All six merges first, the release and the fixes later.
+- **Q003** Where should the two noise generators live, `fcn_AVAR_generateWhiteNoise` and `fcn_AVAR_generateRandomWalk`, of which six repos hold copies? (A) The library's `fcn_AVAR_synthesizeWhiteNoise` and `fcn_AVAR_synthesizeRandomWalk` replace them, after a test that the same random seed gives the same numbers; the calls in six repos change. (B) The two functions move into the library under their old names, beside the `synthesize` ones; no call changes. (C) The copies stay where they are.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -90,8 +93,11 @@ Next IDs: Q002 · S001 · W006 · D003 · T001 · B001 · L001 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
-- **W005, the counts** (from 2026-12-29): times Sean had to open one of the seven chats for an answer: 0 so far. Rows of the overview corrected: not known yet. Decisions Sean would have made differently: none made yet.
+- **W003, what of the old README no longer fits** and was left out: the banner picture of feature extraction (a picture from the FAVAR repo stands in its place); the thumbnail pictures and links of the other feature extraction repos; the notes on system identification and on the adjoint of a linear system, with their three article links. The first "Back to top" link pointed to a heading that did not exist.
+- **W005, the counts** (from 2026-12-29): times Sean had to open one of the seven chats for an answer: 0 so far. Rows of the overview corrected: 4 of 7 (8 of 50 statements). Decisions Sean would have made differently: none made yet.
 
 ## Finished (newest first)
-- 2026-12-29 First session's setup (skill bc-setup): `CLAUDE.md` and the records filled in, committed on a `claude/` branch.
+- 2026-12-29 W002 The seven agents checked their rows; the corrections are in the overview, section 6.
+- 2026-12-29 W001 The overview of the seven repos is written.
+- 2026-12-29 First session's setup (skill bc-setup): `CLAUDE.md` and the records filled in, committed as ed8565c.
 - 2026-12-29 Project set up from Claude_BrennanStarterKit (core).
