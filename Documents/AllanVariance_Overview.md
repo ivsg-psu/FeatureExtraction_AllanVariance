@@ -73,8 +73,8 @@ From the folders in each `Utilities/` [F]. They are on this computer only; `main
 | AVAR_2026_12_25b | MAFilter, FIRandIIRfilters, AnalysisOfPID, AnalysisOfILC, BPlusTreeImplementation | **FAVAR has AVAR_2026_12_25**; five of its new test cases fail on this computer until its main demo has run once [A] |
 | DebugTools_2026_12_24 | All seven | None known; whether a newer one exists was not checked |
 
-## 5. Proposed order of work
-A proposal only: no order has been decided or sent. Rewritten on 2026-12-30, after Sean said that clarity and quality come before fast bug fixes; the first version put FAVAR's release first, for speed.
+## 5. Order of work
+Chosen by Sean on 2026-12-30 (D004); the library has its first step. Rewritten the same day, after Sean said that clarity and quality come before fast bug fixes; the first version put FAVAR's release first, for speed.
 
 **The idea:** start with the library, since the six other repos stand on it, and change each of them once instead of twice.
 

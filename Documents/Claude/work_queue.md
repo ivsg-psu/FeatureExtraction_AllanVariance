@@ -1,5 +1,5 @@
 # Work queue: 0_AllanVarianceRoot   (updated 2026-12-30)
-Next IDs: Q005 · S001 · W007 · D004 · T001 · B001 · L001 · R001
+Next IDs: Q005 · S001 · W007 · D005 · T001 · B001 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,26 +15,25 @@ Next IDs: Q005 · S001 · W007 · D004 · T001 · B001 · L001 · R001
 - **The overview**: `Documents/AllanVariance_Overview.md`.
 
 ## Priorities
-*As of: 2026-12-30 15:00*
+*As of: 2026-12-30 15:04*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md. This order is Claude's proposal.*
 
-### #1 The order of work for the seven repos is decided and sent
-*The overview is written, and each repo's agent has checked its row: 8 of 50 statements needed a correction. No decision is made before Sean has seen it.*
-- **Status:** Waiting
+### #1 The seven repos are led through the library-first order of work
+*Sean chose the order on 2026-12-30 (D004). The library has its first step: template v1.11 with its four demos, four receipts, the input checker.*
+- **Status:** Now
 - **Goal:** G1
-- **What:** Sean reads the overview; then the order of work goes to the repos as requests, each with its decision number.
+- **What:** Each step goes to its repo as a request with a decision number; Claude checks the result before the next step goes out.
 - **Why:** Six merges, one release, 24 draft demos and nine questions have waited since 2026-12-25. Nothing is urgent: clarity and quality come first (D003).
-- **How:** Overview, section 5: the proposed order, its weakest point, and Sean's part.
-- **Then:** Claude logs the decisions and writes the requests (skill `coordinating-agent`, section 3).
+- **How:** Overview, section 5; requests as skill `coordinating-agent`, section 3, says.
+- **Then:** Sean watches the library's four demos; the shared functions get their homes; the trial in MAFilter.
 - **Next by:** Sean
-- **Next:** Answer Q004 (the order), then Q003 (the noise generators).
-- **Sean's part:** Light: one page, two answers
-- **Duration:** Sean 10 min, Claude 5 min
+- **Next:** Answer Q003 (the noise generators), which decides what else goes into the library's release.
+- **Sean's part:** Light: one answer now; the library's four demos when they are on v1.11
+- **Duration:** Sean 1 min now, 10 min later
 - **Can start:** now
-- **Waits on:** Sean's answer to Q004
-- **As of:** 2026-12-30 15:00
+- **As of:** 2026-12-30 15:04
 - **W-items:**
-  - W006 (Claude, waiting): the order of work is logged and sent to the repos; Resumes when: Q004 is answered
+  - W006 (Claude, waiting): the library's first step is done and checked; Resumes when: its receipt for REQ_0_AllanVarianceRoot_W006 says Done
 
 ### #2 The README leads a reader to the seven AVAR repos
 *The draft is on the `claude/` branch: the layout of the FeatureExtraction root repo's README, with the AVAR topic. The section headings are new, since the old ones name other topics.*
@@ -76,7 +75,6 @@ Next IDs: Q005 · S001 · W007 · D004 · T001 · B001 · L001 · R001
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - **Q001** Are there files in `0_AllanVarianceRoot` that Claude must never open? The Kit wrote "none" without asking. (A) None. (B) Yes: Sean names them.
-- **Q004** (replaces Q002) Should the seven AVAR repos go on in the library-first order of the overview, section 5? Demo style on the library's four demos, the homes of the shared functions, one library release tried out in MAFilter first, then each other repo once. (A) Yes. (B) Yes, with changes: Sean names them. (C) No, another order. Fact added 2026-12-30, after the question went out: the current template is v1.11 and the seven are on v1.10, so the library's four demos move to v1.11 before Sean watches them.
 - **Q003** Where should the two noise generators live, `fcn_AVAR_generateWhiteNoise` and `fcn_AVAR_generateRandomWalk`, of which six repos hold copies? (A) The library's `fcn_AVAR_synthesizeWhiteNoise` and `fcn_AVAR_synthesizeRandomWalk` replace them, after a test that the same random seed gives the same numbers; the calls in six repos change. (B) The two functions move into the library under their old names, beside the `synthesize` ones; no call changes. (C) The copies stay where they are.
 
 ### Tests to run

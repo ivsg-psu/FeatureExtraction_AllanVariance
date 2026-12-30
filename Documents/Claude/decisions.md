@@ -27,3 +27,9 @@ Affects: CLAUDE.md, W001 to W005.
 "we should proceed with an ordering of fixes that maximizes clarity and quality, and does not necessarily prioritize rapid bug fixing."
 Why: the AVAR libraries are not in use at the moment, so nothing is urgent.
 Affects: Q002 (its options were built on speed; withdrawn, replaced by Q004), W006, the overview, section 5.
+
+## D004 · 2026-12-30 15:04 ET · Sean Brennan (clicked in this chat)
+"A: Library first". The seven AVAR repos go on in the order of the overview, section 5: the library's demos on template v1.11, then Sean's look at them; the homes of the shared functions; one library release, tried out in MAFilter first; then FAVAR, FIRandIIRfilters, AnalysisOfPID, AnalysisOfILC and BPlusTreeImplementation, one at a time, each merged once.  ← Q004
+Why: clarity and quality before speed (D003); the six other repos stand on the library.
+What would show it is wrong: MAFilter's test numbers or figures change with the same random seed when it runs on the new library.
+Affects: W006, and the first request, REQ_0_AllanVarianceRoot_W006 to AllanVarianceClassLibrary.
