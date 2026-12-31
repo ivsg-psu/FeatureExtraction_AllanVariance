@@ -1,5 +1,5 @@
 # Work queue: 0_AllanVarianceRoot   (updated 2026-12-30)
-Next IDs: Q005 · S001 · W007 · D005 · T001 · B001 · L001 · R001
+Next IDs: Q008 · S001 · W010 · D008 · T001 · B001 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,11 +15,11 @@ Next IDs: Q005 · S001 · W007 · D005 · T001 · B001 · L001 · R001
 - **The overview**: `Documents/AllanVariance_Overview.md`.
 
 ## Priorities
-*As of: 2026-12-30 15:04*
+*As of: 2026-12-30 22:08*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md. This order is Claude's proposal.*
 
 ### #1 The seven repos are led through the library-first order of work
-*Sean chose the order on 2026-12-30 (D004). The library has its first step: template v1.11 with its four demos, four receipts, the input checker.*
+*Sean chose the order on 2026-12-30 (D004). The library's first step is done: template v1.11, four receipts, the input checker. Next in the library: the noise functions with an optional seed (D005, D006), then its older test scripts (D007).*
 - **Status:** Now
 - **Goal:** G1
 - **What:** Each step goes to its repo as a request with a decision number; Claude checks the result before the next step goes out.
@@ -27,13 +27,15 @@ Next IDs: Q005 · S001 · W007 · D005 · T001 · B001 · L001 · R001
 - **How:** Overview, section 5; requests as skill `coordinating-agent`, section 3, says.
 - **Then:** Sean watches the library's four demos; the shared functions get their homes; the trial in MAFilter.
 - **Next by:** Sean
-- **Next:** Answer Q003 (the noise generators), which decides what else goes into the library's release.
-- **Sean's part:** Light: one answer now; the library's four demos when they are on v1.11
+- **Next:** Answer Q007, the home of `mseMA` and the two `RDelta` functions.
+- **Sean's part:** Light: one answer now; the library's four demos, after W007
 - **Duration:** Sean 1 min now, 10 min later
 - **Can start:** now
-- **As of:** 2026-12-30 15:04
+- **As of:** 2026-12-30 22:08
 - **W-items:**
-  - W006 (Claude, waiting): the library's first step is done and checked; Resumes when: its receipt for REQ_0_AllanVarianceRoot_W006 says Done
+  - W007 (Claude, waiting): the optional seed is in the library and checked, and the same-seed test passed; Resumes when: the library's receipt for REQ_0_AllanVarianceRoot_W007 says Done
+  - W008 (Claude, waiting): the library's older test scripts are in the template's form, no number check lost; Resumes when: its receipt for REQ_0_AllanVarianceRoot_W008 says Done
+  - W009 (Sean, light): the home of `mseMA` and the two `RDelta` functions is decided (Q007), and sent to the repos
 
 ### #2 The README leads a reader to the seven AVAR repos
 *The draft is on the `claude/` branch: the layout of the FeatureExtraction root repo's README, with the AVAR topic. The section headings are new, since the old ones name other topics.*
@@ -75,11 +77,11 @@ Next IDs: Q005 · S001 · W007 · D005 · T001 · B001 · L001 · R001
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - **Q001** Are there files in `0_AllanVarianceRoot` that Claude must never open? The Kit wrote "none" without asking. (A) None. (B) Yes: Sean names them.
-- **Q003** Where should the two noise generators live, `fcn_AVAR_generateWhiteNoise` and `fcn_AVAR_generateRandomWalk`, of which six repos hold copies? (A) The library's `fcn_AVAR_synthesizeWhiteNoise` and `fcn_AVAR_synthesizeRandomWalk` replace them, after a test that the same random seed gives the same numbers; the calls in six repos change. (B) The two functions move into the library under their old names, beside the `synthesize` ones; no call changes. (C) The copies stay where they are.
+- **Q007** Where should `fcn_AVAR_mseMA`, `fcn_AVAR_RDeltaRandomWalk` and `fcn_AVAR_RDeltaWhiteNoise` live, of which MAFilter and FIRandIIRfilters each hold a copy? (A) They move into the library, in MAFilter's corrected version, in the same release as the seed; both copies go. This replaces, for `mseMA`, Sean's decision of 2026-12-24 that it stays in MAFilter unless the library has it. (B) Both repos keep copies, and FIRandIIRfilters takes over MAFilter's version. In both cases one study script of FIRandIIRfilters changes by about 3 parts in a million, at its first sample (calculated by its agent, not run).
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- none
+- AllanVarianceClassLibrary T001: the pace, words and order of the library's four demos (`script_demo_AVAR`, about 10 min). Best after W007 is done, since the demos call the functions that W007 changes.
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
@@ -95,6 +97,7 @@ Next IDs: Q005 · S001 · W007 · D005 · T001 · B001 · L001 · R001
 - **W005, the counts** (from 2026-12-29): times Sean had to open one of the seven chats for an answer: 0 so far. Rows of the overview corrected: 4 of 7 (8 of 50 statements). Decisions Sean would have made differently: none made yet.
 
 ## Finished (newest first)
+- 2026-12-30 W006 The library's first step is done (its commits e60b357, 28a18b2, 9366d18). Checked here by reading: the input checker, the template line, the demos' axis labels, the receipts. Its test counts (37 of 37 scripts, 34 of 34 number checks) are its own report.
 - 2026-12-29 W002 The seven agents checked their rows; the corrections are in the overview, section 6.
 - 2026-12-29 W001 The overview of the seven repos is written.
 - 2026-12-29 First session's setup (skill bc-setup): `CLAUDE.md` and the records filled in, committed as ed8565c.
