@@ -1,5 +1,5 @@
-# Work queue: 0_AllanVarianceRoot   (updated 2026-12-30)
-Next IDs: Q008 · S001 · W010 · D008 · T001 · B001 · L001 · R001
+# Work queue: 0_AllanVarianceRoot   (updated 2027-01-01)
+Next IDs: Q012 · S001 · W011 · D010 · T001 · B001 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,27 +15,26 @@ Next IDs: Q008 · S001 · W010 · D008 · T001 · B001 · L001 · R001
 - **The overview**: `Documents/AllanVariance_Overview.md`.
 
 ## Priorities
-*As of: 2026-12-30 22:08*
+*As of: 2027-01-01 03:21*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md. This order is Claude's proposal.*
 
 ### #1 The seven repos are led through the library-first order of work
-*Sean chose the order on 2026-12-30 (D004). The library's first step is done: template v1.11, four receipts, the input checker. Next in the library: the noise functions with an optional seed (D005, D006), then its older test scripts (D007).*
+*Sean chose the order on 2026-12-30 (D004). Done in the library, not released: template v1.11, the input checker, the optional seed, the older test scripts. Now there: three functions from MAFilter (D008) and the folder ComparisonScripts (D009).*
 - **Status:** Now
 - **Goal:** G1
 - **What:** Each step goes to its repo as a request with a decision number; Claude checks the result before the next step goes out.
 - **Why:** Six merges, one release, 24 draft demos and nine questions have waited since 2026-12-25. Nothing is urgent: clarity and quality come first (D003).
 - **How:** Overview, section 5; requests as skill `coordinating-agent`, section 3, says.
-- **Then:** Sean watches the library's four demos; the shared functions get their homes; the trial in MAFilter.
+- **Then:** The trial in MAFilter, on a scratch copy of the library; then the library's release.
 - **Next by:** Sean
-- **Next:** Answer Q007, the home of `mseMA` and the two `RDelta` functions.
-- **Sean's part:** Light: one answer now; the library's four demos, after W007
-- **Duration:** Sean 1 min now, 10 min later
+- **Next:** Choose a clearer name for the library's test runner (Q010).
+- **Sean's part:** Light: Q010, Q011, and the library's four demos
+- **Duration:** Sean 2 min, and 10 min for the demos
 - **Can start:** now
-- **As of:** 2026-12-30 22:08
+- **As of:** 2027-01-01 03:21
 - **W-items:**
-  - W007 (Claude, waiting): the optional seed is in the library and checked, and the same-seed test passed; Resumes when: the library's receipt for REQ_0_AllanVarianceRoot_W007 says Done
-  - W008 (Claude, waiting): the library's older test scripts are in the template's form, no number check lost; Resumes when: its receipt for REQ_0_AllanVarianceRoot_W008 says Done
-  - W009 (Sean, light): the home of `mseMA` and the two `RDelta` functions is decided (Q007), and sent to the repos
+  - W009 (Claude, waiting): `mseMA` and the two `RDelta` functions are in the library with equal numbers, and the two comparison scripts are in `ComparisonScripts`; Resumes when: the library's receipt for REQ_0_AllanVarianceRoot_W009 says Done
+  - W010 (Sean, light): the test runner has a clear name (Q010), and the template check has no FAIL left for script names (Q011); the release needs both
 
 ### #2 The README leads a reader to the seven AVAR repos
 *The draft is on the `claude/` branch: the layout of the FeatureExtraction root repo's README, with the AVAR topic. The section headings are new, since the old ones name other topics.*
@@ -77,11 +76,12 @@ Next IDs: Q008 · S001 · W010 · D008 · T001 · B001 · L001 · R001
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - **Q001** Are there files in `0_AllanVarianceRoot` that Claude must never open? The Kit wrote "none" without asking. (A) None. (B) Yes: Sean names them.
-- **Q007** Where should `fcn_AVAR_mseMA`, `fcn_AVAR_RDeltaRandomWalk` and `fcn_AVAR_RDeltaWhiteNoise` live, of which MAFilter and FIRandIIRfilters each hold a copy? (A) They move into the library, in MAFilter's corrected version, in the same release as the seed; both copies go. This replaces, for `mseMA`, Sean's decision of 2026-12-24 that it stays in MAFilter unless the library has it. (B) Both repos keep copies, and FIRandIIRfilters takes over MAFilter's version. In both cases one study script of FIRandIIRfilters changes by about 3 parts in a million, at its first sample (calculated by its agent, not run).
+- **Q010** What should the library's `script_test_AVAR_runAllTests.m` be called? It runs the test script of every library function and prints PASS or FAIL for each. (Follows Q008; Sean: "Not clear from name what it actually does - the name is too generic.") (A) `script_AVAR_runTestScriptsOfAllFunctions.m`. (B) The function `fcn_AVAR_runTestScriptsOfAllFunctions`, which fits the template's name rule; the switch for the examples becomes an input, and it needs its own test script. About 30 files that mention the old name change too.
+- **Q011** The template check also refuses the names of the two comparison scripts in `ComparisonScripts`, and the release needs a check without a FAIL. (A) Sean's exception for these files by name, recorded in the library. (B) The Kit's check learns the folder `ComparisonScripts` and the name `script_compare_...`, for all IVSG repos. With Q010 A, the runner needs an exception too.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- AllanVarianceClassLibrary T001: the pace, words and order of the library's four demos (`script_demo_AVAR`, about 10 min). Best after W007 is done, since the demos call the functions that W007 changes.
+- AllanVarianceClassLibrary T001: the pace, words and order of the library's four demos (`script_demo_AVAR`, about 10 min). Best after W009 is done, since W009 changes the main demo's list of folders.
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
@@ -97,6 +97,8 @@ Next IDs: Q008 · S001 · W010 · D008 · T001 · B001 · L001 · R001
 - **W005, the counts** (from 2026-12-29): times Sean had to open one of the seven chats for an answer: 0 so far. Rows of the overview corrected: 4 of 7 (8 of 50 statements). Decisions Sean would have made differently: none made yet.
 
 ## Finished (newest first)
+- 2027-01-01 W008 The library's older test scripts follow the template (its commit 468f5de). Its report: 244 number checks before and after; 4 FAILs left, three script names and the main demo's history entry. Not checked here beyond the names.
+- 2027-01-01 W007 The optional seed is in the library's eight random functions (its commit fc3b296). Checked here by reading: the seeded stream in all eight, the seed tests of `synthesizeWhiteNoise`. Its report: the same numbers as the copies' formula in 192 of 192 cases.
 - 2026-12-30 W006 The library's first step is done (its commits e60b357, 28a18b2, 9366d18). Checked here by reading: the input checker, the template line, the demos' axis labels, the receipts. Its test counts (37 of 37 scripts, 34 of 34 number checks) are its own report.
 - 2026-12-29 W002 The seven agents checked their rows; the corrections are in the overview, section 6.
 - 2026-12-29 W001 The overview of the seven repos is written.

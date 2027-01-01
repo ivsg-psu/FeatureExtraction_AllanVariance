@@ -8,6 +8,10 @@
 - **[A]** answered on 2026-12-29 by the repo's agent, after a fresh `git fetch`.
 - **[I]** inferred from the others; the reason is given.
 
+**Changed since, on 2027-01-01:**
+- Done on the library's branch, not released: the optional seed in its eight random `synthesize` functions [F], and the template's form in its older test scripts [R]. With the same seed, `synthesizeWhiteNoise` and `synthesizeRandomWalk` give exactly the numbers of the copied generators' formula, in 192 of 192 cases; compared with the formula, not with the copies themselves [R].
+- `mseMA` and the two `RDelta` functions move into the library, in MAFilter's version (D008). Requested, not done.
+
 **Changed since, on 2026-12-30** (the sections below keep the state of 2026-12-29):
 - The library's branch follows template v1.11 for its functions and demos. Its input checker refuses unknown type names and knows 'non negative integer' [F]. Not released.
 - The library's `synthesizeWhiteNoise` and `synthesizeRandomWalk` will replace the copied noise generators, and its eight random `synthesize` functions get an optional seed, `Seed=` (decisions D005, D006). Requested, not done.
@@ -87,7 +91,7 @@ Chosen by Sean on 2026-12-30 (D004); the library has its first step. Rewritten t
 **Before step 1: the template.** No release goes out on an older template, and v1.11 changes how demos look: solid lines only, axis labels such as "Time [s]", and replaced functions in `Functions/DEPRECATED/`. So the library's four demos move to v1.11 before Sean watches them, and each other repo's demos do so at its turn in step 5. Otherwise Sean would watch them twice. A release on v1.10 would be an exception that only Sean can give.
 
 1. **Sean watches the library's four demos first.** All 24 demos were made from the same template, so comments on these four can be applied to the other 20 before Sean watches them.
-2. **Settle where the shared functions live** (section 3), before any other code changes: the two noise generators (settled: the library, D005), and `mseMA` with the two `RDelta` functions (open). 49 files in six repos call the noise generators [F, by a search], so this is the largest change and should be made once.
+2. **Settle where the shared functions live** (section 3), before any other code changes: the two noise generators (settled: the library, D005), and `mseMA` with the two `RDelta` functions (settled: the library, D008). 49 files in six repos call the noise generators [F, by a search], so this is the largest change and should be made once.
 3. **The library takes all of it in one release:** the shared functions; an error for unknown type names, with the missing type 'non negative integer'; Sean's comments on the demos; the receipts for the three settled requests.
 4. **Trial in MAFilter, before that release.** It runs on a scratch copy of the new library. MAFilter has the best check: tests with numbers, and a comparison of 20 figures that was used twice before [R]. What the trial finds goes into the same library release.
 5. **Then the other repos, one at a time:** FAVAR (with its second release), FIRandIIRfilters, AnalysisOfPID, AnalysisOfILC, BPlusTreeImplementation. Each takes the new library, moves to template v1.11, gets its demo changes and its own open questions answered, and is merged once.

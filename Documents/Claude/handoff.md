@@ -1,10 +1,10 @@
-# Handoff — 2026-12-30 22:08 ET
-Was doing: the library-first order of work (D004; overview, section 5). The library's first step (W006) is done and checked by reading. Two requests are out to AllanVarianceClassLibrary: W007 (the `synthesize` functions replace the copied noise generators, optional `Seed=`; D005, D006) and W008 (its 34 older test scripts, after W007; D007).
+# Handoff — 2027-01-01 03:21 ET
+Was doing: the library-first order of work (D004; overview, section 5). In the library, done and not released: the seed (W007) and the older test scripts (W008). One request is out: REQ_0_AllanVarianceRoot_W009 (three functions from MAFilter, D008; the folder ComparisonScripts, D009).
 Files touched (uncommitted): none after the commit (see git log)
-Running now: nothing here; the library's agent has both requests
-Next step: W009: when Q007 is answered, log it and send the library its request. When the receipt for W007 comes: check the same-seed result and the seed code, then ask Sean to watch the library's four demos (its T001).
-Open questions: Q001, Q007
-Waiting on the user: those two; a look at the README draft (W003, W004); later the library's demos
-Gotchas found this session: the library's agent will send three script names that need a new name or an exception; that choice is Sean's, asked from here. The same seed given to two noise functions makes their noises dependent (written in the request).
+Running now: nothing here; the library's agent has the request
+Next step: when Q010 and Q011 are answered, log them and send the library a request (W010). When the receipt for W009 says Done: check it, ask Sean to watch the library's four demos (its T001), then ask MAFilter's agent for the trial on a scratch copy of the library.
+Open questions: Q001, Q010, Q011
+Waiting on the user: those three; a look at the README draft (W003, W004); the library's demos after W009
+Gotchas found this session: the template check refuses any script name other than script_test_fcn_... and script_demo_..., also in ComparisonScripts. Seed= needs MATLAB R2021a or newer (the library's report). The library compared its seeded numbers with the formula, not with the real generate copies: the trial in MAFilter has to show that.
 Commit message ready: none pending
 Context not carried over: none

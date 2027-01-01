@@ -52,3 +52,16 @@ The library brings its 34 older test scripts into the template's form after the 
 Why: a release may leave no FAIL in the template check, and the tests of the `synthesize` functions are opened for the seed anyway.
 What would show it is wrong: a number check is lost on the way (34 of 34 scripts passed theirs before), or the work holds up the release by more than a day or two.
 Affects: W008, REQ_0_AllanVarianceRoot_W008 to AllanVarianceClassLibrary.
+
+## D008 · 2027-01-01 03:09 ET · Sean Brennan (in this chat)
+"A: The library". `fcn_AVAR_mseMA`, `fcn_AVAR_RDeltaRandomWalk` and `fcn_AVAR_RDeltaWhiteNoise` move into the library, in MAFilter's corrected version, in the same release as the seed. The copies in MAFilter and FIRandIIRfilters go when each repo takes that release.  ← Q007
+Why: one version of each; the two copies of `fcn_AVAR_mseMA` already differ.
+For `mseMA` this replaces Sean's decision of 2026-12-24 that it stays in MAFilter unless the library has it.
+What would show it is wrong: with the same inputs, a moved function gives other numbers than MAFilter's.
+Affects: W009, REQ_0_AllanVarianceRoot_W009 to AllanVarianceClassLibrary; later MAFilter and FIRandIIRfilters.
+
+## D009 · 2027-01-01 03:20 ET · Sean Brennan (in this chat)
+"Create a ComparisonScripts folder under the main folder, and move them there. Be sure to add this folder to the path builder options in the script_demo_ main file."  ← Q009
+It concerns the library's `script_compare_fcn_AVAR_dFavar_with_fcn_AVAR_favar.m` and `script_compare_fcn_AVAR_dFavarI_with_fcn_AVAR_favarI.m`.
+Still open: the template check refuses their names in the new folder too (Q011).
+Affects: W009, REQ_0_AllanVarianceRoot_W009 to AllanVarianceClassLibrary.
