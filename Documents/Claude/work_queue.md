@@ -1,5 +1,5 @@
 # Work queue: 0_AllanVarianceRoot   (updated 2027-01-01)
-Next IDs: Q012 · S001 · W011 · D010 · T001 · B001 · L001 · R001
+Next IDs: Q013 · S001 · W011 · D010 · T001 · B001 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -33,7 +33,7 @@ Next IDs: Q012 · S001 · W011 · D010 · T001 · B001 · L001 · R001
 - **Can start:** now
 - **As of:** 2027-01-01 03:21
 - **W-items:**
-  - W009 (Claude, waiting): `mseMA` and the two `RDelta` functions are in the library with equal numbers, and the two comparison scripts are in `ComparisonScripts`; Resumes when: the library's receipt for REQ_0_AllanVarianceRoot_W009 says Done
+  - W009 (Claude, waiting): `mseMA` and the two `RDelta` functions are in the library with equal numbers, and the two comparison scripts are in `ComparisonScripts`; Resumes when: the library's receipt for REQ_0_AllanVarianceRoot_W009 says Done. Its first part starts when Sean has told the library's agent, in that chat, that it may read MAFilter (Q012 A)
   - W010 (Sean, light): the test runner has a clear name (Q010), and the template check has no FAIL left for script names (Q011); the release needs both
 
 ### #2 The README leads a reader to the seven AVAR repos
@@ -79,6 +79,9 @@ Next IDs: Q012 · S001 · W011 · D010 · T001 · B001 · L001 · R001
 - **Q010** What should the library's `script_test_AVAR_runAllTests.m` be called? It runs the test script of every library function and prints PASS or FAIL for each. (Follows Q008; Sean: "Not clear from name what it actually does - the name is too generic.") (A) `script_AVAR_runTestScriptsOfAllFunctions.m`. (B) The function `fcn_AVAR_runTestScriptsOfAllFunctions`, which fits the template's name rule; the switch for the examples becomes an input, and it needs its own test script. About 30 files that mention the old name change too.
 - **Q011** The template check also refuses the names of the two comparison scripts in `ComparisonScripts`, and the release needs a check without a FAIL. (A) Sean's exception for these files by name, recorded in the library. (B) The Kit's check learns the folder `ComparisonScripts` and the name `script_compare_...`, for all IVSG repos. With Q010 A, the runner needs an exception too.
 
+### To do by Sean
+- W009: tell the library's agent, in its own chat, that it may read the MAFilter folder, read only (Q012 A, 2027-01-01).
+
 ### Tests to run
 *T-step ranges and the design file they are in.*
 - AllanVarianceClassLibrary T001: the pace, words and order of the library's four demos (`script_demo_AVAR`, about 10 min). Best after W009 is done, since W009 changes the main demo's list of folders.
@@ -94,7 +97,7 @@ Next IDs: Q012 · S001 · W011 · D010 · T001 · B001 · L001 · R001
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
 - **W003, what of the old README no longer fits** and was left out: the banner picture of feature extraction (a picture from the FAVAR repo stands in its place); the thumbnail pictures and links of the other feature extraction repos; the notes on system identification and on the adjoint of a linear system, with their three article links. The first "Back to top" link pointed to a heading that did not exist.
-- **W005, the counts** (from 2026-12-29): times Sean had to open one of the seven chats for an answer: 0 so far. Rows of the overview corrected: 4 of 7 (8 of 50 statements). Decisions Sean would have made differently: none made yet.
+- **W005, the counts** (from 2026-12-29): times Sean had to open one of the seven chats for an answer: 1 so far (2027-01-01, the approval for MAFilter's folder, which only Sean can give there). Rows of the overview corrected: 4 of 7 (8 of 50 statements). Decisions Sean would have made differently: none made yet.
 
 ## Finished (newest first)
 - 2027-01-01 W008 The library's older test scripts follow the template (its commit 468f5de). Its report: 244 number checks before and after; 4 FAILs left, three script names and the main demo's history entry. Not checked here beyond the names.
