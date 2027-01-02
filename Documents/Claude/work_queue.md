@@ -15,11 +15,11 @@ Next IDs: Q013 · S001 · W011 · D010 · T001 · B001 · L001 · R001
 - **The overview**: `Documents/AllanVariance_Overview.md`.
 
 ## Priorities
-*As of: 2027-01-01 03:21*
+*As of: 2027-01-01 20:26*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md. This order is Claude's proposal.*
 
 ### #1 The seven repos are led through the library-first order of work
-*Sean chose the order on 2026-12-30 (D004). Done in the library, not released: template v1.11, the input checker, the optional seed, the older test scripts. Now there: three functions from MAFilter (D008) and the folder ComparisonScripts (D009).*
+*Sean chose the order on 2026-12-30 (D004). Done in the library, not released: template v1.11, the input checker, the optional seed, the older test scripts, three functions from MAFilter (D008), the folder ComparisonScripts (D009). Left before the trial: two name questions and the demos.*
 - **Status:** Now
 - **Goal:** G1
 - **What:** Each step goes to its repo as a request with a decision number; Claude checks the result before the next step goes out.
@@ -31,9 +31,8 @@ Next IDs: Q013 · S001 · W011 · D010 · T001 · B001 · L001 · R001
 - **Sean's part:** Light: Q010, Q011, and the library's four demos
 - **Duration:** Sean 2 min, and 10 min for the demos
 - **Can start:** now
-- **As of:** 2027-01-01 03:21
+- **As of:** 2027-01-01 20:26
 - **W-items:**
-  - W009 (Claude, waiting): `mseMA` and the two `RDelta` functions are in the library with equal numbers, and the two comparison scripts are in `ComparisonScripts`; Resumes when: the library's receipt for REQ_0_AllanVarianceRoot_W009 says Done. Its first part starts when Sean has told the library's agent, in that chat, that it may read MAFilter (Q012 A)
   - W010 (Sean, light): the test runner has a clear name (Q010), and the template check has no FAIL left for script names (Q011); the release needs both
 
 ### #2 The README leads a reader to the seven AVAR repos
@@ -80,11 +79,11 @@ Next IDs: Q013 · S001 · W011 · D010 · T001 · B001 · L001 · R001
 - **Q011** The template check also refuses the names of the two comparison scripts in `ComparisonScripts`, and the release needs a check without a FAIL. (A) Sean's exception for these files by name, recorded in the library. (B) The Kit's check learns the folder `ComparisonScripts` and the name `script_compare_...`, for all IVSG repos. With Q010 A, the runner needs an exception too.
 
 ### To do by Sean
-- W009: tell the library's agent, in its own chat, that it may read the MAFilter folder, read only (Q012 A, 2027-01-01).
+- none
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- AllanVarianceClassLibrary T001: the pace, words and order of the library's four demos (`script_demo_AVAR`, about 10 min). Best after W009 is done, since W009 changes the main demo's list of folders.
+- AllanVarianceClassLibrary T001: the pace, words and order of the library's four demos (`script_demo_AVAR`, about 10 min). Ready since W009 is done (2027-01-01).
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
@@ -100,6 +99,7 @@ Next IDs: Q013 · S001 · W011 · D010 · T001 · B001 · L001 · R001
 - **W005, the counts** (from 2026-12-29): times Sean had to open one of the seven chats for an answer: 1 so far (2027-01-01, the approval for MAFilter's folder, which only Sean can give there). Rows of the overview corrected: 4 of 7 (8 of 50 statements). Decisions Sean would have made differently: none made yet.
 
 ## Finished (newest first)
+- 2027-01-01 W009 Three functions from MAFilter are in the library (its commit a9ba619), and the comparison scripts are in `ComparisonScripts` (0bb4ab3, e1d775f). Checked here by reading: the formulas are the same line for line, a wrong lag still stops with an error, the folder is on the demo's path list. Its report: 1,260 calls exactly equal; 37 of 37 test scripts, 330 checks; 4 FAILs left in the template check. For the trial: MAFilter's own copies must come off the path first, or they hide the library's.
 - 2027-01-01 W008 The library's older test scripts follow the template (its commit 468f5de). Its report: 244 number checks before and after; 4 FAILs left, three script names and the main demo's history entry. Not checked here beyond the names.
 - 2027-01-01 W007 The optional seed is in the library's eight random functions (its commit fc3b296). Checked here by reading: the seeded stream in all eight, the seed tests of `synthesizeWhiteNoise`. Its report: the same numbers as the copies' formula in 192 of 192 cases.
 - 2026-12-30 W006 The library's first step is done (its commits e60b357, 28a18b2, 9366d18). Checked here by reading: the input checker, the template line, the demos' axis labels, the receipts. Its test counts (37 of 37 scripts, 34 of 34 number checks) are its own report.

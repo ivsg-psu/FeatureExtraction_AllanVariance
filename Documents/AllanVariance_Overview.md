@@ -10,7 +10,8 @@
 
 **Changed since, on 2027-01-01:**
 - Done on the library's branch, not released: the optional seed in its eight random `synthesize` functions [F], and the template's form in its older test scripts [R]. With the same seed, `synthesizeWhiteNoise` and `synthesizeRandomWalk` give exactly the numbers of the copied generators' formula, in 192 of 192 cases; compared with the formula, not with the copies themselves [R].
-- `mseMA` and the two `RDelta` functions move into the library, in MAFilter's version (D008). Requested, not done.
+- `mseMA` and the two `RDelta` functions are on the library's branch, in MAFilter's version (D008), not released. The formulas are the same line for line [F]; 1,260 calls of old and new gave exactly equal numbers [R]. MAFilter and FIRandIIRfilters keep their own copies until their turn in step 5. A wrong lag gives the same error text, but no error identifier any more; only MAFilter's two old test scripts use that identifier, and FIRandIIRfilters does not [F].
+- The library's two comparison scripts are in its new folder `ComparisonScripts` (D009) [F].
 
 **Changed since, on 2026-12-30** (the sections below keep the state of 2026-12-29):
 - The library's branch follows template v1.11 for its functions and demos. Its input checker refuses unknown type names and knows 'non negative integer' [F]. Not released.
